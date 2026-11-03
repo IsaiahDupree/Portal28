@@ -19,11 +19,11 @@ export async function middleware(req: NextRequest) {
     "Content-Security-Policy",
     [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.stripe.com https://connect.facebook.net https://www.googletagmanager.com",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.stripe.com https://connect.facebook.net https://www.googletagmanager.com https://isaiahdupreeapps.com",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "img-src 'self' data: https: blob:",
       "font-src 'self' data: https://fonts.gstatic.com",
-      "connect-src 'self' https://*.supabase.co http://127.0.0.1:* https://api.stripe.com https://stream.mux.com https://*.mux.com https://www.facebook.com",
+      "connect-src 'self' https://*.supabase.co http://127.0.0.1:* https://api.stripe.com https://stream.mux.com https://*.mux.com https://www.facebook.com https://us.i.posthog.com",
       "frame-src 'self' https://js.stripe.com https://stream.mux.com",
       "media-src 'self' https://stream.mux.com blob:",
       "object-src 'none'",
