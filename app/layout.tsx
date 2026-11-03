@@ -1,4 +1,5 @@
 import "./globals.css";
+import PortfolioAnalyticsScript from "next/script";
 import { MetaPixel } from "@/lib/meta/MetaPixel";
 import { Metadata } from "next";
 import { SITE_URL } from "@/lib/site-url";
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <MetaPixel />
         {children}
+        <PortfolioAnalyticsScript id="portfolio-analytics-v1" src="https://isaiahdupreeapps.com/assets/portfolio-analytics-v1.js" data-site="portal28-academy" strategy="afterInteractive" />
       </body>
     </html>
   );
