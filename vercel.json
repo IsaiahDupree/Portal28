@@ -4,7 +4,9 @@
   "devCommand": "npm run dev",
   "installCommand": "npm install",
   "framework": "nextjs",
-  "regions": ["iad1"],
+  "regions": [
+    "iad1"
+  ],
   "crons": [
     {
       "path": "/api/cron/automation-scheduler",
@@ -39,6 +41,14 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/learn",
+      "destination": "https://authority-os-iota.vercel.app/api/editorial/public/portal28"
+    },
+    {
+      "source": "/learn/:path*",
+      "destination": "https://authority-os-iota.vercel.app/api/editorial/public/portal28/:path*"
+    },
     {
       "source": "/healthz",
       "destination": "/api/health"
