@@ -30,8 +30,7 @@ export async function GET(request: Request) {
         `
         user_id,
         current_streak,
-        last_activity_date,
-        users:auth.users!user_id(email, raw_user_meta_data)
+        last_activity_date
       `
       )
       .gt('current_streak', 0) // Only users with active streaks
@@ -48,6 +47,23 @@ export async function GET(request: Request) {
         count: 0
       })
     }
+
+    // Auth users are intentionally not exposed through PostgREST. Resolve
+    // recipient addresses from the application's public user table instead.
+    const userIds = Array.from(new Set(usersAtRisk.map((user) => user.user_id)))
+    const { data: userProfiles, error: profilesError } = await supabase
+      .from('users')
+      .select('id, email')
+      .in('id', userIds)
+
+    if (profilesError) {
+      console.error('Error fetching reminder recipients:', profilesError)
+      return NextResponse.json({ error: profilesError.message }, { status: 500 })
+    }
+
+    const emailByUserId = new Map(
+      (userProfiles ?? []).map((profile) => [profile.id, profile.email])
+    )
 
     // Calculate hours remaining until midnight (in user's timezone - approximate with UTC for now)
     const now = new Date()
@@ -69,18 +85,15 @@ export async function GET(request: Request) {
     // Send reminders to each user
     for (const user of usersAtRisk) {
       try {
-        const email = user.users?.email
+        const email = emailByUserId.get(user.user_id)
         if (!email) {
           console.warn(`No email for user ${user.user_id}`)
           continue
         }
 
-        const userName =
-          user.users?.raw_user_meta_data?.full_name ||
-          user.users?.raw_user_meta_data?.name ||
-          email.split('@')[0]
+        const userName = email.split('@')[0]
 
-        const html = render(
+        const html = await render(
           StreakReminderEmail({
             userName,
             currentStreak: user.current_streak,
@@ -117,7 +130,7 @@ export async function GET(request: Request) {
         })
       } catch (error) {
         console.error(`Failed to send email to user ${user.user_id}:`, error)
-        emailsFailed.push(user.users?.email || user.user_id)
+        emailsFailed.push(emailByUserId.get(user.user_id) || user.user_id)
       }
     }
 

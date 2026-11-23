@@ -39,7 +39,6 @@ interface Booking {
     video_call_url?: string;
     coach: {
       email: string;
-      email: string;
     };
   };
 }

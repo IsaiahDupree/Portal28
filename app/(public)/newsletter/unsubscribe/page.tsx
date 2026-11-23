@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
 
-export default function NewsletterUnsubscribePage() {
+function NewsletterUnsubscribeContent() {
   const searchParams = useSearchParams();
   const email = searchParams.get("email");
 
@@ -131,4 +131,8 @@ export default function NewsletterUnsubscribePage() {
       </Card>
     </div>
   );
+}
+
+export default function NewsletterUnsubscribePage() {
+  return <Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><NewsletterUnsubscribeContent /></Suspense>;
 }

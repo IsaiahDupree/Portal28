@@ -99,20 +99,21 @@ export class TrendingFormatAnalyzer {
     platform?: string;
   }): TrendingFormat[] {
     let formats = Object.values(TRENDING_FORMATS);
+    const { category, platform, duration } = params;
 
-    if (params.category) {
-      formats = formats.filter(f => f.category === params.category);
+    if (category) {
+      formats = formats.filter(f => f.category === category);
     }
 
-    if (params.platform) {
-      formats = formats.filter(f => f.platforms.includes(params.platform));
+    if (platform) {
+      formats = formats.filter(f => f.platforms.includes(platform));
     }
 
-    if (params.duration) {
+    if (duration !== undefined) {
       // Sort by closeness to desired duration
       formats = formats.sort((a, b) => {
-        const diffA = Math.abs(a.avgDuration - params.duration!);
-        const diffB = Math.abs(b.avgDuration - params.duration!);
+        const diffA = Math.abs(a.avgDuration - duration);
+        const diffB = Math.abs(b.avgDuration - duration);
         return diffA - diffB;
       });
     }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { Suspense, useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { SearchResults } from "@/components/search/SearchResults";
 import { SearchFilters } from "@/components/search/SearchFilters";
@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Search, Loader2 } from "lucide-react";
 
-export default function SearchPage() {
+function SearchPageContent() {
   const searchParams = useSearchParams();
   const initialQuery = searchParams.get("q") || "";
 
@@ -16,7 +16,12 @@ export default function SearchPage() {
   const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [results, setResults] = useState<any>(null);
   const [loading, setLoading] = useState(false);
-  const [filters, setFilters] = useState({
+  const [filters, setFilters] = useState<{
+    type: string;
+    category: string;
+    priceMin?: number;
+    priceMax?: number;
+  }>({
     type: "all",
     category: "",
     priceMin: undefined,
@@ -38,8 +43,8 @@ export default function SearchPage() {
         q: q.trim(),
         type: filters.type,
         ...(filters.category && { category: filters.category }),
-        ...(filters.priceMin && { priceMin: filters.priceMin.toString() }),
-        ...(filters.priceMax && { priceMax: filters.priceMax.toString() }),
+        ...(filters.priceMin !== undefined && { priceMin: filters.priceMin.toString() }),
+        ...(filters.priceMax !== undefined && { priceMax: filters.priceMax.toString() }),
       });
 
       const response = await fetch(`/api/search?${params.toString()}`);
@@ -105,4 +110,8 @@ export default function SearchPage() {
       </div>
     </div>
   );
+}
+
+export default function SearchPage() {
+  return <Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><SearchPageContent /></Suspense>;
 }

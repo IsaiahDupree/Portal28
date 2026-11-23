@@ -6,4 +6,4 @@ export { ProConsList } from "./ProConsList";
 export { ComparisonTemplate, createComparison } from "./ComparisonTemplate";
 export { UGCStyleTemplate, createUGCContent } from "./UGCStyleTemplate";
 export { BrandOverlay } from "./BrandOverlay";
-export type { default as DevVlogSection } from "./DevVlogTemplate";
+export type { DevVlogSection } from "./DevVlogTemplate";

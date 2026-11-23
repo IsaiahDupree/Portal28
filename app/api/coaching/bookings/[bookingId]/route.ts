@@ -30,6 +30,32 @@ export async function GET(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
+    const { data: accessBooking, error: accessError } = await supabase
+      .from('coaching_bookings')
+      .select('student_id, coach_id')
+      .eq('id', bookingId)
+      .single()
+
+    if (accessError || !accessBooking) {
+      return NextResponse.json(
+        { error: 'Booking not found' },
+        { status: 404 }
+      )
+    }
+
+    // Check access before retrieving the booking's related user and slot data.
+    if (accessBooking.student_id !== user.id && accessBooking.coach_id !== user.id) {
+      const { data: userData } = await supabase
+        .from('users')
+        .select('role')
+        .eq('id', user.id)
+        .single()
+
+      if (userData?.role !== 'admin') {
+        return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+      }
+    }
+
     const { data: booking, error } = await supabase
       .from('coaching_bookings')
       .select(
@@ -58,19 +84,6 @@ export async function GET(
         { error: 'Booking not found' },
         { status: 404 }
       )
-    }
-
-    // Check if user has access (student, coach, or admin)
-    if (booking.student_id !== user.id && booking.coach_id !== user.id) {
-      const { data: userData } = await supabase
-        .from('users')
-        .select('role')
-        .eq('id', user.id)
-        .single()
-
-      if (userData?.role !== 'admin') {
-        return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
-      }
     }
 
     return NextResponse.json({ booking })

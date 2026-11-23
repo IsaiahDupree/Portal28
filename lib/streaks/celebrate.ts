@@ -59,7 +59,7 @@ export async function celebrateMilestone(
     const badge = getStreakBadge(milestone)
 
     // Render email
-    const html = render(
+    const html = await render(
       StreakMilestoneEmail({
         userName,
         milestone,

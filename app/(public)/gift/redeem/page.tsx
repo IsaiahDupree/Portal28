@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { Suspense, useState, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Gift, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
 
-export default function RedeemGiftPage() {
+function RedeemGiftContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const codeFromUrl = searchParams.get("code");
@@ -220,4 +220,8 @@ export default function RedeemGiftPage() {
       </Card>
     </main>
   );
+}
+
+export default function RedeemGiftPage() {
+  return <Suspense fallback={<main className="min-h-screen" aria-busy="true" />}><RedeemGiftContent /></Suspense>;
 }

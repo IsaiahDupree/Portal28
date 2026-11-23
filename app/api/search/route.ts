@@ -99,22 +99,26 @@ export async function GET(request: NextRequest) {
 
     // Track search query asynchronously (don't wait for it)
     if (results.totalResults > 0) {
-      supabase.rpc('track_search_query', {
-        p_query: params.q,
-        p_user_id: user?.id || null,
-        p_result_count: results.totalResults,
-        p_filters: {
-          type: params.type,
-          category: params.category,
-          priceMin: params.priceMin,
-          priceMax: params.priceMax,
-          instructorId: params.instructorId,
-          courseId: params.courseId,
-        },
-        p_search_duration_ms: searchDuration,
-      }).catch((err) => {
-        console.error('Failed to track search query:', err);
-      });
+      void (async () => {
+        const { error: trackingError } = await supabase.rpc('track_search_query', {
+          p_query: params.q,
+          p_user_id: user?.id || null,
+          p_result_count: results.totalResults,
+          p_filters: {
+            type: params.type,
+            category: params.category,
+            priceMin: params.priceMin,
+            priceMax: params.priceMax,
+            instructorId: params.instructorId,
+            courseId: params.courseId,
+          },
+          p_search_duration_ms: searchDuration,
+        });
+
+        if (trackingError) {
+          console.error('Failed to track search query:', trackingError);
+        }
+      })();
     }
 
     return NextResponse.json({

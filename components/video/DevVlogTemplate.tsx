@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { Clock, Code, Lightbulb, CheckCircle } from "lucide-react";
 
-interface DevVlogSection {
+export interface DevVlogSection {
   type: "hook" | "context" | "code-walk" | "insight" | "result-cta";
   duration: number; // in seconds
   content: ReactNode;

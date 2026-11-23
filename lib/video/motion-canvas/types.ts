@@ -22,7 +22,20 @@ export interface VisualReveal {
   id: string;
   timestamp: number; // milliseconds from start
   element: string;
-  kind: 'fade-in' | 'slide-in' | 'scale-up' | 'custom';
+  kind:
+    | 'fade-in'
+    | 'slide-in'
+    | 'slide-in-left'
+    | 'slide-in-right'
+    | 'slide-in-up'
+    | 'slide-in-down'
+    | 'scale-up'
+    | 'scale-down'
+    | 'zoom-in'
+    | 'zoom-out'
+    | 'rotate-in'
+    | 'bounce-in'
+    | 'custom';
   duration: number;
   metadata?: Record<string, any>;
 }

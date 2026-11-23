@@ -5,7 +5,6 @@
 
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { cookies } from "next/headers";
-import { v4 as uuidv4 } from "uuid";
 
 const ATTRIBUTION_COOKIE_NAME = "p28_attribution";
 const ATTRIBUTION_COOKIE_MAX_AGE = 30 * 24 * 60 * 60; // 30 days
@@ -42,8 +41,8 @@ export function getAttributionData(): AttributionData {
 
   // Create new attribution
   return {
-    anonymous_id: uuidv4(),
-    session_id: uuidv4(),
+    anonymous_id: globalThis.crypto.randomUUID(),
+    session_id: globalThis.crypto.randomUUID(),
     last_touch_at: new Date().toISOString(),
   };
 }

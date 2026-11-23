@@ -278,9 +278,14 @@ export async function generateThumbnailWorkflow(
     );
     baseImage = frame.imageBuffer;
   } else if (options.baseImageUrl) {
-    // In production, download image from URL
-    console.log(`Using base image from URL: ${options.baseImageUrl}`);
-    baseImage = Buffer.from("simulated-base-image");
+    const response = await fetch(options.baseImageUrl);
+    const contentType = response.headers.get("content-type") || "";
+
+    if (!response.ok || !contentType.startsWith("image/")) {
+      throw new Error("Could not retrieve a valid image from baseImageUrl");
+    }
+
+    baseImage = Buffer.from(await response.arrayBuffer());
   } else {
     throw new Error("Either videoUrl or baseImageUrl must be provided");
   }
@@ -298,7 +303,7 @@ export async function generateThumbnailWorkflow(
   // Step 3: Upload all thumbnails
   const results: GeneratedThumbnail[] = [];
 
-  for (const [sizeName, thumbnail] of thumbnails.entries()) {
+  for (const [sizeName, thumbnail] of Array.from(thumbnails.entries())) {
     const filename = `thumbnail-${sizeName}-${Date.now()}.png`;
 
     const upload = await uploadThumbnail(thumbnail.buffer, filename);
