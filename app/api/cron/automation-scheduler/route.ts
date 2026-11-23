@@ -1,26 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { runAutomationScheduler } from "@/lib/email/automation-scheduler";
+import { guardCron } from "@/lib/cron/guard";
 
 /**
  * Cron endpoint for automation scheduler
- * Should be called every minute or every 5 minutes via Vercel Cron or external service
- *
- * Vercel cron config (vercel.json):
- * {
- *   "crons": [{
- *     "path": "/api/cron/automation-scheduler",
- *     "schedule": "* * * * *"
- *   }]
- * }
+ * Disabled by default; a separate, authorized execution plan is required.
  */
 export async function GET(req: NextRequest) {
-  // Verify cron secret for security
-  const authHeader = req.headers.get("authorization");
-  const cronSecret = process.env.CRON_SECRET;
-
-  if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const denial = guardCron(req);
+  if (denial) return denial;
 
   try {
     const result = await runAutomationScheduler();

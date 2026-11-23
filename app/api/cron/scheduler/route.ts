@@ -1,18 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { runScheduler } from "@/lib/email/scheduler";
+import { guardCron } from "@/lib/cron/guard";
 
 // Vercel Cron configuration
 export const runtime = "nodejs";
 export const maxDuration = 60; // 60 seconds max for cron
 
 export async function GET(req: NextRequest) {
-  // Verify cron secret (Vercel adds this header)
-  const authHeader = req.headers.get("authorization");
-  const cronSecret = process.env.CRON_SECRET;
-
-  if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const denial = guardCron(req);
+  if (denial) return denial;
 
   console.log("[Scheduler] Starting cron run...");
 

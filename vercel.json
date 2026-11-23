@@ -7,16 +7,6 @@
   "regions": [
     "iad1"
   ],
-  "crons": [
-    {
-      "path": "/api/cron/automation-scheduler",
-      "schedule": "0 * * * *"
-    },
-    {
-      "path": "/api/cron/send-certificate-emails",
-      "schedule": "0 9 * * *"
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",

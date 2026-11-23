@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { sendCertificateEmail } from "@/lib/email/sendCertificateEmail";
+import { guardCron } from "@/lib/cron/guard";
 
 /**
  * Cron job to send certificate emails
@@ -10,13 +11,8 @@ import { sendCertificateEmail } from "@/lib/email/sendCertificateEmail";
  * Authorization: Cron secret header
  */
 export async function GET(req: NextRequest) {
-  // Verify cron secret
-  const authHeader = req.headers.get("authorization");
-  const cronSecret = process.env.CRON_SECRET;
-
-  if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const denial = guardCron(req);
+  if (denial) return denial;
 
   // Use service role key to bypass RLS
   const supabase = createClient(
