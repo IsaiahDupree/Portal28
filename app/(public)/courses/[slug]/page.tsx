@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   }
 
   return {
+    alternates: { canonical: `/courses/${encodeURIComponent(course.slug)}` },
     title: `${course.title} | Portal28 Academy`,
     description: course.description || `Learn ${course.title} with Portal28 Academy`,
     openGraph: {

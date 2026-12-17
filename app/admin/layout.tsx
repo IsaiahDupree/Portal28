@@ -1,3 +1,9 @@
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
+
 import { DashboardLayout } from "@/components/layout/dashboard-layout";
 import { TrackingProvider } from "@/components/tracking/TrackingProvider";
 import { supabaseServer } from "@/lib/supabase/server";

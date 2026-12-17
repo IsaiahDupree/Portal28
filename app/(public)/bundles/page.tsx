@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Course Bundles | Portal28 Academy",
+  description: "Explore curated Portal28 Academy course bundles.",
+  alternates: { canonical: "/bundles" },
+};
+
 import { supabaseServer } from "@/lib/supabase/server";
 import BundleCard from "@/components/offers/BundleCard";
 

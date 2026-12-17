@@ -10,6 +10,7 @@ import { PricingViewTracker } from "@/components/tracking/PricingViewTracker";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/courses" },
   title: "Courses | Portal28 Academy",
   description: "Browse our curriculum of brand strategy, storytelling, and content creation courses. These aren't courses—they're leverage points.",
   openGraph: {

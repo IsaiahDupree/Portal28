@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Sparkles, BookOpen, Target } from "lucide-react";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About Portal 28 | Portal28 Academy",
   description: "Learn about Portal 28 Academy, founded by Sarah Ashley. Where strategy meets intuition and storytelling becomes leverage.",
   openGraph: {

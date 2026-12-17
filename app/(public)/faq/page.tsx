@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/accordion";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/faq" },
   title: "FAQ | Portal28 Academy",
   description: "Frequently asked questions about Portal 28 Academy, courses, memberships, and access.",
   openGraph: {
